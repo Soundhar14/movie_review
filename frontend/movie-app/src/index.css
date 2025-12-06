@@ -1,0 +1,150 @@
+:root {
+  --bg-dark: #141414;
+  --bg-card: #1f1f1f;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --accent-red: #e50914;
+  --accent-red-hover: #b2070f;
+  --input-bg: #333;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Utilities */
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.flex { display: flex; }
+.flex-between { justify-content: space-between; align-items: center; }
+.flex-center { justify-content: center; align-items: center; }
+.gap-2 { gap: 10px; }
+.gap-4 { gap: 20px; }
+.text-red { color: var(--accent-red); }
+.text-sm { font-size: 0.875rem; }
+
+/* Buttons */
+.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+.btn-primary { background: var(--accent-red); color: white; }
+.btn-primary:hover { background: var(--accent-red-hover); }
+.btn-secondary { background: #6d6d6e; color: white; }
+.btn-danger { background: transparent; border: 1px solid #666; color: #666; font-size: 0.8rem; }
+.btn-danger:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+/* Inputs */
+input, select, textarea {
+  background: var(--input-bg);
+  border: 1px solid #444;
+  color: white;
+  padding: 10px;
+  border-radius: 4px;
+  width: 100%;
+}
+input:focus { outline: 2px solid var(--accent-red); border-color: transparent; }
+
+/* Components */
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid #333;
+  margin-bottom: 40px;
+}
+
+.search-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.search-hero input {
+  max-width: 500px;
+  padding: 15px;
+  font-size: 1.1rem;
+}
+
+/* Grid */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.movie-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+  cursor: pointer;
+  position: relative;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+.movie-card:hover { transform: scale(1.03); z-index: 10; }
+
+.card-poster {
+  height: 200px;
+  background: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #444;
+}
+
+.card-content { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.card-title { font-size: 1.1rem; font-weight: bold; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-meta { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal {
+  background: var(--bg-card);
+  width: 100%; max-width: 800px;
+  max-height: 90vh;
+  border-radius: 12px;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.modal-header {
+  height: 200px;
+  background: linear-gradient(to top, var(--bg-card), transparent), url('https://placehold.co/800x200/222/222'); 
+  padding: 30px;
+  display: flex;
+  align-items: flex-end;
+}
+.close-btn {
+  position: absolute; top: 15px; right: 20px;
+  background: rgba(0,0,0,0.5); border-radius: 50%;
+  width: 40px; height: 40px; border: none; color: white; cursor: pointer;
+  font-size: 1.5rem;
+}
+.review-item {
+  border-bottom: 1px solid #333;
+  padding: 15px 0;
+}
+.rating-star { color: #ffd700; margin-right: 5px; }
+
+/* Login Box */
+.login-box {
+  background: black;
+  padding: 40px;
+  border-radius: 8px;
+  width: 100%; max-width: 400px;
+  border: 1px solid #333;
+}
